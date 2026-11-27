@@ -9,5 +9,5 @@ class AppConfig {
   static const String calendarCallbackUrl =
       'com.eleven11.eleven11://google-calendar-callback';
 
-  static const String renderBackendUrl = 'https://eleven11-4.onrender.com';
+  static const String renderBackendUrl = 'https://todolist-vo8d.onrender.com';
 }
