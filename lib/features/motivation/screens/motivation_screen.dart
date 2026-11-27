@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../dashboard/dashboard_screen.dart';
+import '../../home_widget/widget_sync_service.dart';
 import '../models/motivation_models.dart';
 import '../providers/motivation_providers.dart';
 
@@ -620,6 +621,7 @@ class _DailyQuoteCardState extends State<_DailyQuoteCard>
         'record_motivation_engagement',
         params: {'p_quote_id': widget.quote.id, 'p_local_date': localDate},
       );
+      WidgetSyncService.instance.scheduleSync();
 
       if (!mounted) return;
 

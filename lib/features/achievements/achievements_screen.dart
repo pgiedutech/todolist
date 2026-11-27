@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../home_widget/widget_sync_service.dart';
+
 class AchievementsScreen extends StatefulWidget {
   const AchievementsScreen({super.key});
 
@@ -63,6 +65,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
           earnedDates[id] = item['earned_at'].toString();
         }
       }
+      WidgetSyncService.instance.scheduleSync();
     } catch (e) {
       errorMessage = e.toString();
     }

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_bg"
+    android:padding="14dp">
+
+    <!-- Active Progress State (Wide 4x2) -->
+    <LinearLayout
+        android:id="@+id/widget_content_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <!-- Top Row: Streak + Longest + Last Updated -->
+        <LinearLayout
+            android:id="@+id/widget_streak_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@string/eleven11_widget_name"
+                android:src="@drawable/ic_widget_flame" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/widget_streak_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="0-day streak"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_longest_streak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Longest: 0 days"
+                    android:textColor="@color/widget_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/widget_last_updated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text=""
+                android:textColor="@color/widget_text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 7-Day Mini Streak Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="M" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_0" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 1" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="T" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_1" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 2" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="W" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_2" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 3" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="T" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_3" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 4" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="F" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_4" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 5" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="S" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_5" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 6" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/day_label_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="S" android:textColor="@color/widget_text_secondary" android:textSize="10sp" />
+                <ImageView android:id="@+id/day_dot_6" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="3dp" android:contentDescription="Day 7" android:src="@drawable/widget_day_missed" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bottom Row: Achievements (Left) + Recent Badges (Right) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Achievements Card -->
+            <LinearLayout
+                android:id="@+id/widget_achievements_section"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/widget_surface_pill"
+                android:orientation="vertical"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:id="@+id/widget_achievements_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="0 / 0 unlocked"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/widget_achievements_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="5dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/widget_progress_bar" />
+
+                <TextView
+                    android:id="@+id/widget_latest_achievement"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="No achievements yet"
+                    android:textColor="@color/widget_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Recent Badges Card -->
+            <LinearLayout
+                android:id="@+id/widget_badges_section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/widget_surface_pill"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:id="@+id/widget_badges_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Badges (0)"
+                    android:textColor="@color/widget_text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/badge_slot_0"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/widget_badge_circle"
+                        android:padding="5dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:id="@+id/badge_icon_0"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Badge 1"
+                            android:src="@drawable/ic_widget_trophy" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/badge_slot_1"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/widget_badge_circle"
+                        android:padding="5dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:id="@+id/badge_icon_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Badge 2"
+                            android:src="@drawable/ic_widget_trophy" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/badge_slot_2"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/widget_badge_circle"
+                        android:padding="5dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:id="@+id/badge_icon_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Badge 3"
+                            android:src="@drawable/ic_widget_trophy" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/badge_slot_3"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/widget_badge_circle"
+                        android:padding="5dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:id="@+id/badge_icon_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Badge 4"
+                            android:src="@drawable/ic_widget_trophy" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/widget_badges_empty_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:gravity="center_vertical"
+                        android:text="Earn badges"
+                        android:textColor="@color/widget_text_secondary"
+                        android:textSize="10sp"
+                        android:visibility="visible" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Empty / Signed-Out State -->
+    <LinearLayout
+        android:id="@+id/widget_empty_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="@string/eleven11_widget_name"
+            android:src="@drawable/ic_widget_flame" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/widget_empty_title"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="@string/widget_empty_subtitle"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/widget_empty_cta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/widget_cta_bg"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="7dp"
+            android:text="@string/widget_empty_cta"
+            android:textColor="@color/widget_on_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

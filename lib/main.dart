@@ -25,6 +25,7 @@ import 'features/authentication/login_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/motivation/screens/motivation_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
+import 'features/home_widget/widget_sync_service.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -52,6 +53,12 @@ Future<void> main() async {
   unawaited(
     NotificationService.instance.initialize().catchError((error, stackTrace) {
       debugPrint('Notification initialization failed: $error');
+    }),
+  );
+
+  unawaited(
+    WidgetSyncService.instance.initialize().catchError((error, stackTrace) {
+      debugPrint('Widget sync initialization failed: $error');
     }),
   );
 }
@@ -106,7 +113,7 @@ class AuthGate extends StatefulWidget {
   State<AuthGate> createState() => _AuthGateState();
 }
 
-class _AuthGateState extends State<AuthGate> {
+class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   final _authGateAuthState = AuthGateAuthState();
   AuthState? _authState;
   StreamSubscription<AuthState>? _authSubscription;
@@ -115,10 +122,12 @@ class _AuthGateState extends State<AuthGate> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final initialUser = Supabase.instance.client.auth.currentUser;
     if (initialUser != null) {
       _lastAuthenticatedUserId = initialUser.id;
       UserActivityTracker.instance.recordHeartbeat();
+      unawaited(WidgetSyncService.instance.syncNow());
     }
 
     _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((
@@ -130,10 +139,12 @@ class _AuthGateState extends State<AuthGate> {
         if (state.event == AuthChangeEvent.signedIn ||
             state.event == AuthChangeEvent.initialSession) {
           UserActivityTracker.instance.recordHeartbeat();
+          unawaited(WidgetSyncService.instance.syncNow());
         }
       } else if (state.event == AuthChangeEvent.signedOut) {
         final previousUserId = _lastAuthenticatedUserId;
         _lastAuthenticatedUserId = null;
+        unawaited(WidgetSyncService.instance.clearOnLogout());
         // Only record session_expired when sign-out was NOT user-initiated.
         if (previousUserId != null &&
             !UserActivityTracker.instance.isExplicitSignOutInProgress) {
@@ -150,7 +161,16 @@ class _AuthGateState extends State<AuthGate> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        Supabase.instance.client.auth.currentUser != null) {
+      WidgetSyncService.instance.scheduleSync();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _authSubscription?.cancel();
     super.dispose();
   }

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_bg"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/eleven11_widget_name"
+                android:src="@drawable/ic_widget_flame" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="12-day streak"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Best: 21d"
+                android:textColor="@color/widget_text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Mon" android:src="@drawable/widget_day_done" />
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Tue" android:src="@drawable/widget_day_done" />
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Wed" android:src="@drawable/widget_day_done" />
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Thu" android:src="@drawable/widget_day_done" />
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Fri" android:src="@drawable/widget_day_done" />
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Sat" android:src="@drawable/widget_day_missed" />
+            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_weight="1" android:contentDescription="Sun" android:src="@drawable/widget_day_done" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/widget_surface_pill"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="7dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="6 / 12 unlocked"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="50"
+                android:progressDrawable="@drawable/widget_progress_bar" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Latest: Week Warrior"
+                android:textColor="@color/widget_text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

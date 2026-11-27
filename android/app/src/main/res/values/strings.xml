@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eleven11_widget_name">Eleven11 Progress</string>
+    <string name="eleven11_widget_description">Track your daily streak, 7-day consistency, achievements, and recently earned badges.</string>
+    <string name="widget_empty_title">Start your first streak</string>
+    <string name="widget_empty_subtitle">Complete a task or daily quote to ignite your progress</string>
+    <string name="widget_empty_cta">Open Eleven11</string>
+</resources>

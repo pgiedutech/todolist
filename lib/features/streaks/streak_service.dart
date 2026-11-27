@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../home_widget/widget_sync_service.dart';
+
 class StreakData {
   final int motivation;
   final int motivationLongest;
@@ -51,6 +53,7 @@ class StreakService {
         '${now.day.toString().padLeft(2, '0')}';
 
     await _client.rpc('record_task_activity', params: {'p_local_date': date});
+    WidgetSyncService.instance.scheduleSync();
   }
 
   Future<List<Map<String, dynamic>>> getWeeklyActivity() async {

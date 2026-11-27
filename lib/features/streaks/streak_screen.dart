@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../home_widget/add_widget_prompt_card.dart';
+import '../home_widget/widget_sync_service.dart';
 import 'streak_service.dart';
 
 class StreakScreen extends StatefulWidget {
@@ -32,6 +34,7 @@ class _StreakScreenState extends State<StreakScreen> {
   Future<void> _reload() async {
     setState(_refresh);
     await Future.wait([streaks, weeklyActivity]);
+    WidgetSyncService.instance.scheduleSync();
   }
 
   @override
@@ -86,7 +89,9 @@ class _StreakScreenState extends State<StreakScreen> {
               padding: const EdgeInsets.all(20),
               children: [
                 _header(data),
-                const SizedBox(height: 24),
+                const SizedBox(height: 18),
+                const AddWidgetPromptCard(),
+                const SizedBox(height: 6),
 
                 streakCard(
                   'Overall Activity',

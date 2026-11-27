@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../home_widget/widget_sync_service.dart';
 import '../../badges/badge_service.dart';
 import '../../calendar/services/google_calendar_service.dart';
 import '../../goals/services/goal_service.dart';
@@ -146,6 +147,7 @@ class TaskService implements TaskReader {
         'record_task_activity',
         params: {'p_local_date': localDate},
       );
+      WidgetSyncService.instance.scheduleSync();
     }
   }
 
