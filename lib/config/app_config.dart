@@ -1,8 +1,8 @@
 class AppConfig {
-  static const String supabaseUrl = 'https://olzbsktkvnsincriadvi.supabase.co';
+  static const String supabaseUrl = 'https://kwylxjqwyktjcbtvvonl.supabase.co';
 
   static const String supabaseAnonKey =
-      'sb_publishable_ZqlGY5phLkNgd--QGLr1kg_bmhXs9HV';
+      'sb_publishable_iTXmYirJVhFn324G8IDwNw_edzxFzKz';
 
   static const String redirectUrl = 'com.eleven11.eleven11://login-callback/';
 

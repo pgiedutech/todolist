@@ -7,9 +7,9 @@
 
 class SupabaseConfig {
   // Project URL – replace with your Supabase instance URL.
-  static const String url = 'https://olzbsktkvnsincriadvi.supabase.co';
+  static const String url = 'https://kwylxjqwyktjcbtvvonl.supabase.co';
 
   // Publishable anon key – safe to ship with the mobile app.
   static const String anonKey =
-      'sb_publishable_ZqlGY5phLkNgd--QGLr1kg_bmhXs9HV';
+      'sb_publishable_iTXmYirJVhFn324G8IDwNw_edzxFzKz';
 }
